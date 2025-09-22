@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script type="text/javascript" src="jquery.js"></script>
+
+</head>
+<body>
+
+    <h2> Login Form </h2>
+    <table>
+      <tr>
+        <td> Email ID </td>
+        <td>
+          <input type="email" id="em" />
+        </td>
+      </tr>
+      <tr>
+        <td> Password: </td>
+        <td>
+          <input type="password" id="pwd" />
+        </td>
+      </tr>
+      <tr>
+        <td> 
+          <input type="button" id="btnlogin" value="Login" />
+        </td>
+      </tr>
+    </table>
+
+    <script type="text/javascript">
+       $(function(){
+          
+        var apiurl="http://localhost:5054/api/Accounts/signin";
+        $("#btnlogin").click(function(){
+
+          var rec= {
+                   "emailID": $("#em").val(),
+                   "password":$("#pwd").val()
+                  };
+
+           alert(JSON.stringify(rec));
+            $.ajax({
+              url:apiurl,
+              type:"Post",
+              contentType:"application/json",
+              data:JSON.stringify(rec),
+              success:function(result)
+              {
+                if(result.isSuccess)
+                {
+                  location.href="productlist.html";
+                  alert(result.token);
+                  sessionStorage.token=result.token;
+                }
+                else
+                {
+                  sessionStorage.token="";
+                  alert(result.message);
+                }
+              }
+            });
+        });
+
+       });
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script type="text/javascript" src="jquery.js"></script>
+</head>
+<body>
+  <div style="background-color:yellow;color:red" id="err">
+
+  </div>
+
+   <h2> Product List </h2>
+    <table border="1"> 
+    <thead>
+      <tr>
+        <th> Product ID </th>
+        <th> Product Name </th>
+        <th> Mfg Name </th>
+        <th> Price </th>
+      </tr>
+    </thead>
+    <tbody id="tb">
+      
+    </tbody>
+    </table>
+
+  <script type="text/javascript">
+   $(function(){
+
+    let apiurl="http://localhost:5054/api/";
+    
+    function getAll()
+    {
+      var geturl=`${apiurl}\ProductAPI?MinPrice=0&MaxPrice=10000&PageSize=5&PageNo=1&SortyBy=Price&isDescending=true`;
+     var token=sessionStorage.token;
+     $.ajax({
+     url:geturl,
+     contentType:"application/json",
+     type:"Get",
+     headers:{"Authorization":"Bearer "+token},
+     success:function(result)
+     {
+       //alert(JSON.stringify(result));
+       $("#tb").empty();
+       $.each(result,(index,item)=>{
+          let row=`<tr><td>${item.productID}</td>
+            <td>${item.productName}</td>
+            <td>${item.mfgName}</td>
+            <td>${item.price}</td>
+            </tr>
+            `;
+            $("#tb").append(row);
+       });
+     },
+     error:function(err)
+     {
+       alert(JSON.stringify(err));
+       if(err.statusText=="Unauthorized")
+       {
+        location.href="login.html";
+       }
+     }
+   });
+
+    }
+
+    getAll();
+
+   })
+
+  </script>
+</body>
+</html>
